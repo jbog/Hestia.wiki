@@ -18,6 +18,7 @@ During collection, the following activities are conducted:
 3. Conduct a diff between the parsed properties and the properties that were previously registered.
 4. Persist the newly parsed properties to the database.
 5. Notify subscribed services and instances on the newly parsed properties.
+
 Optimizations will be applied. For example, based on unique identifiers (e.g., URL, Address, ...) a property will not be parsed more than once a day. This increases performance and is intended to mitigate problems with API usage limitations (e.g., for geocoding), at the price of a limited delay of any changes that are made to that property by the realtor (e.g., price lowering).
 
 ### Hestia-Notify
