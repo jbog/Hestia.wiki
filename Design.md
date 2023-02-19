@@ -13,10 +13,12 @@ An extensible approach is taken to support Realtor advertisements from any kind 
 
 Collection of advertisements is scheduled on a regular basis, and can be configured in ==TODO==.
 During collection, the following activities are conducted:
-1. Scraping of the source page(s) corresponding to a realtor
-2. Conducting initial paring of the properties from the scraped pages. This includes collecting URL, address, and/or any other identifier that uniquely corresponds to the ad.
-3. Performing a diff between properties that are already present in the database and new ones.
-4. Conducting full paring of the properties from the scraped pages. This includes 
+1. Scraping of the source page(s) corresponding to a realtor.
+2. Conducting parsing of the properties from the scraped pages. This includes collecting URL, address, price, address, energy scores, zoning information, number of rooms and bathrooms, livable space, and more into the model. Data needs to be sanitized. This also includes 
+3. Conduct a diff between the parsed properties and the properties that were previously registered.
+4. Persist the newly parsed properties to the database.
+5. Notify subscribed services and instances on the newly parsed properties.
+Optimizations will be applied. For example, based on unique identifiers (e.g., URL, Address, ...) a property will not be parsed more than once a day. This increases performance and is intended to mitigate problems with API usage limitations (e.g., for geocoding), at the price of a limited delay of any changes that are made to that property by the realtor (e.g., price lowering).
 
 ### Hestia-Notify
 .
